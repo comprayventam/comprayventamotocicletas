@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maycol Motos — Compra y Venta</title>
+  <style>
+    :root{
+      --bg:#0f1220; --card:#171a2b; --ink:#e9ecf1; --muted:#a9b0c3; --brand:#4ade80;
+      --accent:#60a5fa; --ring: rgba(96,165,250,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+      color:var(--ink); background: radial-gradient(1200px 600px at 10% -10%, #1a1f36, transparent),
+                         radial-gradient(1200px 600px at 110% 10%, #1b2a4a, transparent),
+                         var(--bg);
+      line-height:1.5;
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:rgba(15,18,32,.6); border-bottom:1px solid #232744;
+    }
+    .wrap{max-width:1100px; margin:auto; padding:0 18px;}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; padding:14px 0;
+    }
+    .brand{
+      font-weight:800; letter-spacing:.3px; display:flex; gap:10px; align-items:center;
+    }
+    .brand .logo{
+      width:36px; height:36px; border-radius:10px; background:
+      conic-gradient(from 210deg, var(--brand), var(--accent));
+      box-shadow:0 0 0 4px #14172a, 0 6px 20px rgba(0,0,0,.35);
+    }
+    .menu{display:flex; gap:14px; flex-wrap:wrap}
+    .menu a{
+      color:var(--ink); text-decoration:none; padding:8px 12px; border-radius:10px;
+      border:1px solid transparent;
+    }
+    .menu a:hover{border-color:#2a2f52; background:#151a2d}
+    .hero{
+      padding:56px 0 28px;
+      text-align:center;
+    }
+    .hero h1{margin:0 0 8px; font-size:clamp(28px, 4vw, 44px)}
+    .hero p{margin:0; color:var(--muted)}
+    .cta{
+      margin-top:18px; display:inline-block; padding:12px 16px; border-radius:12px;
+      background:linear-gradient(135deg, var(--brand), var(--accent));
+      color:#0b1022; font-weight:700; text-decoration:none;
+      box-shadow:0 8px 24px rgba(76, 175, 80, .25);
+    }
+    section{padding:26px 0}
+    h2{margin:0 0 14px; font-size:clamp(22px,3vw,28px)}
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+    }
+    .card{
+      background:var(--card); border:1px solid #232744; border-radius:14px; overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      display:flex; flex-direction:column;
+      transition:translate .15s ease, box-shadow .2s ease;
+    }
+    .card:hover{translate:0 -2px; box-shadow:0 16px 36px rgba(0,0,0,.35)}
+    .photo{
+      aspect-ratio:16/10; width:100%; object-fit:cover; display:block;
+    }
+    .card-body{padding:12px 14px}
+    .title{margin:0 0 4px; font-weight:800}
+    .meta{font-size:.9rem; color:var(--muted)}
+    .tags{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0}
+    .tag{
+      font-size:.75rem; padding:4px 8px; border-radius:999px; border:1px solid #2b3056;
+      background:#141833; color:#cbd5e1;
+    }
+    .price{
+      margin-top:auto; padding:12px 14px; display:flex; align-items:center; justify-content:space-between;
+      border-top:1px solid #232744; background:linear-gradient(180deg, #141a2f, #12172a);
+    }
+    .price strong{font-size:1.05rem}
+    .btn{
+      padding:8px 10px; border-radius:10px; border:1px solid #2b3056; color:var(--ink);
+      text-decoration:none; background:#12172a;
+    }
+    .btn:hover{border-color:var(--ring); box-shadow:0 0 0 4px var(--ring)}
+    .two-col{display:grid; gap:18px; grid-template-columns:1.1fr .9fr}
+    @media (max-width:800px){ .two-col{grid-template-columns:1fr} }
+    footer{
+      margin-top:30px; padding:24px 0; border-top:1px solid #232744; color:var(--muted); text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Maycol Motos</span>
+      </div>
+      <nav class="menu" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#inventario">Inventario</a>
+        <a href="#vende">Vende tu moto</a>
+        <a href="#financiacion">Financiación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="wrap">
+    <section class="hero">
+      <h1>Compra y venta de motocicletas — Maycol</h1>
+      <p>Modelos revisados, papeles al día y asesoría para financiar tu moto.</p>
+      <a class="cta" href="#inventario">Ver motos disponibles</a>
+    </section>
+
+    <!-- Inventario (5 ítems con fotos) -->
+    <section id="inventario" aria-labelledby="ttl-inv">
+      <h2 id="ttl-inv">Motos en venta (5 ítems)</h2>
+      <div class="grid">
+        <!-- Item 1 -->
+        <article class="card">
+          <img class="photo" src="imagenes/mtz.jfif" alt="Moto naked roja en exposición">
+          <div class="card-body">
+            <h3 class="title">Yamaha MT-03 2022</h3>
+            <div class="meta">18.500 km · 321 cc · Único dueño</div>
+            <div class="tags">
+              <span class="tag">ABS</span><span class="tag">Inyección</span><span class="tag">SOAT 2025</span>
+            </div>
+          </div>
+          <div class="price">
+            <strong>$ 18.900.000</strong>
+            <a class="btn" href="#contacto">Reservar</a>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="card">
+          <img class="photo" src="imagenes/gs.jfif" alt="Moto deportiva azul aparcada">
+          <div class="card-body">
+            <h3 class="title">Suzuki Gixxer 150 2021</h3>
+            <div class="meta">12.300 km · 154 cc · Mantenimiento al día</div>
+            <div class="tags">
+              <span class="tag">EFI</span><span class="tag">Económica</span><span class="tag">Único dueño</span>
+            </div>
+          </div>
+          <div class="price">
+            <strong>$ 8.500.000</strong>
+            <a class="btn" href="#contacto">Quiero verla</a>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="card">
+          <img class="photo" src="imagenes/av.jfif" alt="Moto tipo crucero negra en carretera">
+          <div class="card-body">
+            <h3 class="title">Bajaj Avenger 220 2020</h3>
+            <div class="meta">22.000 km · 220 cc · Touring</div>
+            <div class="tags">
+              <span class="tag">Parrilla</span><span class="tag">Maletero</span><span class="tag">Bajos km</span>
+            </div>
+          </div>
+          <div class="price">
+            <strong>$ 7.900.000</strong>
+            <a class="btn" href="#contacto">Más info</a>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="card">
+          <img class="photo" src="imagenes/xr.jfif" alt="Moto doble propósito en montaña">
+          <div class="card-body">
+            <h3 class="title">Honda XR 190L 2023</h3>
+            <div class="meta">6.800 km · 184 cc · Doble propósito</div>
+            <div class="tags">
+              <span class="tag">ABS</span><span class="tag">SOAT/VTM</span><span class="tag">Garantía</span>
+            </div>
+          </div>
+          <div class="price">
+            <strong>$ 14.700.000</strong>
+            <a class="btn" href="#contacto">Agendar prueba</a>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="card">
+          <img class="photo" src="imagenes/dm.jfif" alt="Scooter blanca urbana">
+          <div class="card-body">
+            <h3 class="title">AKT Dynamic 125 2022</h3>
+            <div class="meta">9.200 km · 124 cc · Urbana</div>
+            <div class="tags">
+              <span class="tag">Arranque eléctrico</span><span class="tag">Ahorradora</span>
+            </div>
+          </div>
+          <div class="price">
+            <strong>$ 5.600.000</strong>
+            <a class="btn" href="#contacto">Me interesa</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vende tu moto -->
+    <section id="vende" class="two-col" aria-labelledby="ttl-vende">
+      <div>
+        <h2 id="ttl-vende">¿Quieres vender tu moto?</h2>
+        <p>En <strong>Maycol Motos</strong> compramos tu motocicleta al contado o la tomamos en consignación.
+           Hacemos peritaje, fotos profesionales y la publicamos en nuestro inventario.</p>
+        <ul>
+          <li>Pago seguro y trámites notariales.</li>
+          <li>Acompañamiento en traspaso y revisión técnico-mecánica.</li>
+          <li>Publicación en portales y redes.</li>
+        </ul>
+      </div>
+      <form id="financiacion" class="card" style="padding:16px" onsubmit="event.preventDefault(); alert('¡Gracias! Te contactaremos pronto.');">
+        <h2 style="margin-top:0">Cotiza financiación</h2>
+        <label>Moto de interés
+          <input required style="width:100%;padding:10px;border-radius:10px;border:1px solid #2b3056;background:#0f1427;color:#e5e7eb" placeholder="Ej: MT-03 2022" />
+        </label>
+        <label style="margin-top:10px">Ingreso mensual aproximado
+          <input type="number" min="0" style="width:100%;padding:10px;border-radius:10px;border:1px solid #2b3056;background:#0f1427;color:#e5e7eb" placeholder="$" />
+        </label>
+        <button class="btn" style="margin-top:12px">Calcular opción</button>
+      </form>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" aria-labelledby="ttl-contacto">
+      <h2 id="ttl-contacto">Contacto</h2>
+      <div class="two-col">
+        <div class="card" style="padding:16px">
+          <p><strong>Maycol Motos</strong><br>
+          Calle 123 #45-67, Barrio Centro<br>
+          Tel: (300) 123-4567 · WhatsApp disponible<br>
+          Horario: Lun-Sáb 9:00–18:00</p>
+          <a class="btn" href="mailto:ventas@maycolmotos.co">ventas@maycolmotos.co</a>
+        </div>
+        <iframe title="Mapa" class="card" style="border:0; min-height:260px"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-74.1%2C4.55%2C-74.05%2C4.68&layer=mapnik&marker=4.61%2C-74.08"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="yr"></span> Maycol Motos — Compra y venta responsable.
+  </footer>
+
+  <script>
+    // año automático en el pie
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
